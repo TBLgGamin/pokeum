@@ -5,7 +5,7 @@
 # `python -m pip_audit -r requirements.txt` and the test suite, then commit.
 
 # --- Numerics & imaging -----------------------------------------------------
-numpy==2.2.6
+numpy==2.5.5
 Pillow==13.0.0
 # Perceptual hashing (pulls scipy + pywavelets). Used for clean-image matching.
 ImageHash==4.3.2
@@ -17,22 +17,22 @@ opencv-python-headless==4.12.0.88
 # --- Recognition models -----------------------------------------------------
 # Frozen image-encoder inference (e.g. an exported DINOv2-small). No torch at
 # runtime: models are exported to ONNX once on the training box.
-onnxruntime==1.26.0
+onnxruntime==1.32.0
 # OCR of the collector-number strip. Reuses onnxruntime; ships small PP-OCR
 # models. Chosen over Tesseract (system binary) and EasyOCR (drags in torch).
 # NOTE: rapidocr depends on the full opencv-python distribution, so slim
 # Linux servers additionally need the system libgl1 package.
-rapidocr==3.9.1
+rapidocr==3.10.0
 
 # --- Service & IO -----------------------------------------------------------
-httpx==0.28.1
-fastapi==0.139.1
+httpx==0.29.0
+fastapi==0.165.1
 # Transitive via fastapi, pinned explicitly: it parses every request and has
 # an active security history, so its version must be deliberate.
-starlette==1.3.1
-uvicorn==0.51.0
+starlette==1.10.0
+uvicorn==0.55.0
 # Multipart form parsing for FastAPI file uploads.
-python-multipart==0.0.32
+python-multipart==0.0.34
 # Loads a local .env into the process environment at startup (main.py); real
 # environment variables always take precedence.
-python-dotenv==1.2.2
+python-dotenv==1.2.4
