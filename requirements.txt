@@ -12,7 +12,7 @@ ImageHash==4.3.2
 # Card detection, perspective warp, and webcam capture. Headless build: capture
 # and image ops work; only the GUI (imshow) is absent — scan mode prints results
 # instead of opening a preview window.
-opencv-python-headless==4.12.0.88
+opencv-python-headless==5.1.0.95
 
 # --- Recognition models -----------------------------------------------------
 # Frozen image-encoder inference (e.g. an exported DINOv2-small). No torch at
