@@ -15,17 +15,31 @@ updates:
       actions:
         patterns: ["*"]
 
-  # Add the package manager of the project the same way, for example:
-  #
-  # - package-ecosystem: npm        # also bun; or cargo, pip, uv, nuget
-  #   directory: /
-  #   schedule:
-  #     interval: weekly
-  #     day: monday
-  #   commit-message:
-  #     prefix: chore
-  #     include: scope
-  #   groups:
-  #     dependencies:
-  #       update-types: [minor, patch]
-  #       patterns: ["*"]
+  # Runtime + dev pins (requirements.txt, requirements-dev.txt). training/ is
+  # left out on purpose: its torchvision must match the training box's
+  # preinstalled torch, and CI does not exercise it.
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      dependencies:
+        update-types: [minor, patch]
+        patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      dependencies:
+        update-types: [minor, patch]
+        patterns: ["*"]
