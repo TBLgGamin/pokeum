@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-08T01:48:22.523Z",
+  "updatedAt": "2026-12-09T01:53:05.216Z",
   "command": "update",
-  "checkedHead": "4440545798df54c36943551a61fa64dc2f840340",
-  "changedHead": "4440545798df54c36943551a61fa64dc2f840340",
+  "checkedHead": "635c242665a92f9960f65a50877ed540f5d44d54",
+  "changedHead": "635c242665a92f9960f65a50877ed540f5d44d54",
   "agent": "claude-code/openwiki-skill"
 }
