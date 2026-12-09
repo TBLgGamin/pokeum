@@ -2,7 +2,7 @@
 title: Recognition pipeline
 sources: ["app/models.py", "app/vision/**", "app/signals/**", "app/variants/**", "app/recognize/pipeline.py", "app/recognize/fusion.py", "app/recognize/rerank.py", "app/recognize/temporal.py", "app/core/constants.py"]
 read-when: "changing detection/rectification, any recognition signal (hash, embedding, OCR, symbol), the fusion/confidence maths, variant detection, or webcam aggregation"
-verified: 388a26a04ef7
+verified: 635c242665a9
 ---
 
 # Recognition pipeline
