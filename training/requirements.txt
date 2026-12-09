@@ -8,7 +8,7 @@
 # torchvision MUST match the preinstalled torch's minor version. Verify the
 # pair imports on the box before the first run (deploy.sh does this); if the
 # import fails, pin torchvision to the wheel released alongside that torch.
-torchvision==0.27.*
+torchvision==0.29.*
 
 # Same pins as the app's requirements.txt where shared.
 httpx==0.29.0
