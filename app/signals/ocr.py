@@ -15,6 +15,7 @@ from __future__ import annotations
 import logging
 import re
 import threading
+from typing import TYPE_CHECKING, cast
 
 import numpy as np
 
@@ -22,6 +23,9 @@ from app.core import constants
 from app.models import OcrObservation
 from app.signals.base import OcrEngine
 from app.vision import regions
+
+if TYPE_CHECKING:
+    from rapidocr.utils.output import RapidOCROutput
 
 logger = logging.getLogger(__name__)
 
@@ -134,7 +138,9 @@ class RapidOcrEngine:
     def read_text(self, image: np.ndarray) -> list[tuple[str, float]]:
         """Return ``(text, confidence)`` pairs found in an RGB image region."""
         with self._lock:
-            result = self._reader(np.asarray(image))
+            # The reader runs the full det+rec pipeline, which always returns
+            # RapidOCROutput; the other union members are partial-stage outputs.
+            result = cast("RapidOCROutput", self._reader(np.asarray(image)))
         # RapidOCROutput carries parallel txts/scores tuples; both are None
         # when detection found no text at all.
         texts = result.txts or ()
