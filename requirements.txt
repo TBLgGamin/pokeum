@@ -26,7 +26,7 @@ rapidocr==3.10.0
 
 # --- Service & IO -----------------------------------------------------------
 httpx==0.29.0
-fastapi==0.165.1
+fastapi==0.165.2
 # Transitive via fastapi, pinned explicitly: it parses every request and has
 # an active security history, so its version must be deliberate.
 starlette==1.10.0
