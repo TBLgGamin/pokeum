@@ -15,9 +15,9 @@ updates:
       actions:
         patterns: ["*"]
 
-  # Runtime + dev pins (requirements.txt, requirements-dev.txt). training/ is
-  # left out on purpose: its torchvision must match the training box's
-  # preinstalled torch, and CI does not exercise it.
+  # Runtime + dev pins (requirements.txt, requirements-dev.txt). Dependabot also
+  # reads training/requirements.txt; torchvision there must match the training
+  # box's preinstalled torch (CI does not exercise it), so it is never bumped.
   - package-ecosystem: pip
     directory: /
     schedule:
@@ -26,6 +26,8 @@ updates:
     commit-message:
       prefix: chore
       include: scope
+    ignore:
+      - dependency-name: torchvision
     groups:
       dependencies:
         update-types: [minor, patch]
