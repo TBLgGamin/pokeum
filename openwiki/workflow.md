@@ -131,9 +131,10 @@ discipline as the Python suite. See [scan-frontend](scan-frontend.md).
 issues off; GitHub adds the security link because `SECURITY.md` exists), the PR
 template, `CODEOWNERS`, and `dependabot.yml`: weekly version updates for GitHub
 Actions, the Python pins in `requirements*.txt` and the `frontend/` npm tree
-(minor/patch grouped into one PR per ecosystem, majors separately; `training/`
-is excluded because its torchvision must match the box's torch). CI is the gate
-for each bump; run `pip-audit` on Python ones. Repository settings are not files, so
+(minor/patch grouped into one PR per ecosystem, majors separately; Dependabot
+also reads `training/requirements.txt`, but ignores torchvision, which must match
+the training box's torch). CI is the gate for each bump; run `pip-audit` on Python
+ones. Repository settings are not files, so
 [`.github/repo-settings.sh`](../.github/repo-settings.sh) applies them with `gh`:
 squash merge only with the PR title as the commit message, branches deleted
 after merge, Dependabot alerts and security updates, secret scanning with push
