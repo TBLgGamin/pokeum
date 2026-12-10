@@ -16,5 +16,5 @@ Pillow==13.0.0
 numpy==2.5.5
 
 # ONNX export serialization + CPU parity check against the app's runtime.
-onnx==1.19.*
+onnx==1.23.*
 onnxruntime==1.32.0
