@@ -2,7 +2,7 @@
 title: Service, CLI & webcam
 sources: ["app/cli.py", "app/api/**", "main.py", "app/recognize/factory.py", "app/recognize/webcam.py", "app/recognize/eval.py", "app/recognize/bench.py", "scripts/make_synthetic_eval.py"]
 read-when: "changing the CLI commands, the FastAPI endpoints, webcam scanning, the recognizer factory/wiring, or the eval/bench harnesses"
-verified: 635c242665a9
+verified: a63fac3743e6
 ---
 
 # Service, CLI & webcam
@@ -61,7 +61,7 @@ recognizer is expensive to construct, so it is built once during the app's
 lifespan and stashed on `app.state` for every request to share. Tests inject a
 ready-made recognizer to skip that cost.
 
-The OpenAPI document carries `_API_VERSION` (`2.0.2`), kept in step with the
+The OpenAPI document carries `_API_VERSION` (`2.0.3`), kept in step with the
 package version: v2 is a breaking surface change — the `ambiguous` status and
 `503` load shedding on `/identify`.
 
