@@ -21,4 +21,4 @@ bandit[toml]==1.9.4
 # OPTIONAL context-compression proxy for Claude Code sessions: compresses tool
 # output, logs, and history before they reach the model (reversible; originals
 # retrievable on demand). Start a compressed session with scripts/claude-headroom.
-headroom-ai[all]==0.45.0
+headroom-ai[all]==0.46.0
