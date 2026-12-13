@@ -41,6 +41,12 @@ updates:
     commit-message:
       prefix: chore
       include: scope
+    # TypeScript 7 (the Go port) ships no JS compiler API and no lib/tsc.js,
+    # which vue-tsc needs for `npm run build`; stay on 6.x until vue-tsc
+    # supports 7.
+    ignore:
+      - dependency-name: typescript
+        versions: [">=7"]
     groups:
       dependencies:
         update-types: [minor, patch]

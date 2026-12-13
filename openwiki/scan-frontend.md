@@ -2,7 +2,7 @@
 title: Scan frontend (Vue PWA)
 sources: ["frontend/**", "docs/brand/**"]
 read-when: "changing the Vue scan UI: the scan and collection screens, the match sheet, auto-capture, the theme tokens or shadcn-vue components, the on-device collection and CSV export, the PWA/service-worker setup, the brand/icon assets, or the frontend build/test tooling"
-verified: a63fac3743e6
+verified: 4633df3519ac
 ---
 
 # Scan frontend (Vue PWA)
@@ -235,7 +235,10 @@ collection) and `npm run build` (vue-tsc + vite) — neither is part of the Pyth
 gate; see [workflow](workflow.md). CI runs `npm ci`, so keep `package-lock.json`
 in step with `package.json`. `package.json` `overrides` forces `glob` ^14 under
 `workbox-build` (7.4.1 pins glob 11, which pulls minimatch 10, GHSA-g3hv-75wg-m249);
-drop the override once workbox-build depends on glob >=14.
+drop the override once workbox-build depends on glob >=14. TypeScript stays on
+6.x: 7.0 (the Go port) has no JS compiler API or `lib/tsc.js`, which vue-tsc
+loads. `paths` in the tsconfigs are relative to the file, so no `baseUrl`
+(deprecated in 6.0).
 
 ## Changing this area
 
