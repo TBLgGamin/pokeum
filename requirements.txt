@@ -22,15 +22,15 @@ onnxruntime==1.32.0
 # models. Chosen over Tesseract (system binary) and EasyOCR (drags in torch).
 # NOTE: rapidocr depends on the full opencv-python distribution, so slim
 # Linux servers additionally need the system libgl1 package.
-rapidocr==3.10.0
+rapidocr==3.10.1
 
 # --- Service & IO -----------------------------------------------------------
 httpx==0.29.0
-fastapi==0.165.2
+fastapi==0.166.0
 # Transitive via fastapi, pinned explicitly: it parses every request and has
 # an active security history, so its version must be deliberate.
 starlette==1.10.0
-uvicorn==0.55.0
+uvicorn==0.56.0
 # Multipart form parsing for FastAPI file uploads.
 python-multipart==0.0.34
 # Loads a local .env into the process environment at startup (main.py); real
