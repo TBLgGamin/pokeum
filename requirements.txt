@@ -26,13 +26,13 @@ rapidocr==3.10.1
 
 # --- Service & IO -----------------------------------------------------------
 httpx==0.29.0
-fastapi==0.167.0
+fastapi==0.168.3
 # Transitive via fastapi, pinned explicitly: it parses every request and has
 # an active security history, so its version must be deliberate.
-starlette==1.10.0
-uvicorn==0.56.0
+starlette==1.11.0
+uvicorn==0.58.0
 # Multipart form parsing for FastAPI file uploads.
-python-multipart==0.0.34
+python-multipart==0.0.37
 # Loads a local .env into the process environment at startup (main.py); real
 # environment variables always take precedence.
 python-dotenv==1.2.4

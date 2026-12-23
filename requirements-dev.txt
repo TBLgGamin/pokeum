@@ -1,9 +1,9 @@
 # Local development tooling only — not part of the runtime dependencies.
 -r requirements.txt
 
-ruff==0.17.7
+ruff==0.17.8
 pytest==9.2.0
-mypy==2.4.1
+mypy==2.5.0
 
 # Hook-config runner for the full local gate: `pre-commit run --all-files` lints,
 # formats, type-checks, secret-scans and tests the whole repo on demand.

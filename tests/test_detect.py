@@ -75,9 +75,9 @@ def _rounded_card_frame(corners: np.ndarray) -> np.ndarray:
     cv2.fillConvexPoly(
         frame, np.round(corners * 16).astype(np.int32), (225, 225, 225), cv2.LINE_AA, shift
     )
-    for corner in corners:
+    for x, y in np.round(corners).astype(np.int32).tolist():
         # Knock the sharp corner off, as a real card's rounded corner does.
-        cv2.circle(frame, tuple(int(v) for v in np.round(corner)), 9, (40, 40, 40), -1, cv2.LINE_AA)
+        cv2.circle(frame, (x, y), 9, (40, 40, 40), -1, cv2.LINE_AA)
     return frame
 
 
