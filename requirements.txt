@@ -8,7 +8,7 @@
 numpy==2.5.5
 Pillow==13.0.0
 # Perceptual hashing (pulls scipy + pywavelets). Used for clean-image matching.
-ImageHash==4.3.2
+ImageHash==5.0.3
 # Card detection, perspective warp, and webcam capture. Headless build: capture
 # and image ops work; only the GUI (imshow) is absent — scan mode prints results
 # instead of opening a preview window.
